@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全力说服李书记爬山 · 成都登山指南</title>
+  <style>
+    /* ===== Reset & Base ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --green-900: #1a2e1f;
+      --green-800: #234529;
+      --green-700: #2d5a35;
+      --green-600: #3d7a4a;
+      --green-500: #4f9a5e;
+      --green-400: #6db87a;
+      --green-200: #b8dfbf;
+      --green-50: #e8f5ea;
+      --stone-900: #1c1917;
+      --stone-800: #292524;
+      --stone-700: #44403c;
+      --stone-600: #57534e;
+      --stone-400: #a8a29e;
+      --stone-200: #d6d3d1;
+      --stone-50: #fafaf9;
+      --white: #ffffff;
+      --shadow: 0 4px 24px rgba(0,0,0,0.08);
+      --shadow-lg: 0 8px 40px rgba(0,0,0,0.14);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --max-w: 1200px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+      color: var(--stone-800);
+      background: var(--stone-50);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ===== Navigation ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(26,46,31,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: background 0.3s;
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-logo span { color: var(--green-400); }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--stone-200);
+      padding: 8px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.25s;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255,255,255,0.10);
+      color: var(--white);
+    }
+
+    /* Hamburger (mobile) */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2.5px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(26,46,31,0.75) 0%, rgba(35,69,41,0.55) 50%, rgba(26,46,31,0.80) 100%),
+        url('https://picsum.photos/seed/huashan/1920/1080') center/cover no-repeat;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 24px;
+      max-width: 800px;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: 6px;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.4);
+      margin-bottom: 16px;
+    }
+
+    .hero-content .sub {
+      font-size: clamp(1rem, 2.2vw, 1.3rem);
+      color: var(--green-200);
+      letter-spacing: 4px;
+      margin-bottom: 32px;
+      opacity: 0.9;
+    }
+
+    .hero-content .btn-group {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 36px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.3s;
+      letter-spacing: 1px;
+    }
+
+    .btn-primary {
+      background: var(--green-500);
+      color: var(--white);
+      border-color: var(--green-500);
+    }
+    .btn-primary:hover {
+      background: var(--green-600);
+      border-color: var(--green-600);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(79,154,94,0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255,255,255,0.5);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.10);
+      border-color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      animation: bounce 2s infinite;
+    }
+    .scroll-indicator .arrow { font-size: 1.2rem; }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ===== Section Shared ===== */
+    section {
+      padding: 80px 24px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 700;
+      color: var(--green-900);
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--stone-400);
+      font-size: 1rem;
+      margin-bottom: 48px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    /* ===== Mountain Gallery ===== */
+    .mountain-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .mountain-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .mountain-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .mountain-card .card-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .mountain-card .card-body {
+      padding: 20px 22px 26px;
+    }
+
+    .mountain-card .card-body h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--green-800);
+      margin-bottom: 4px;
+    }
+
+    .mountain-card .card-body .meta {
+      font-size: 0.85rem;
+      color: var(--green-500);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .mountain-card .card-body p {
+      font-size: 0.92rem;
+      color: var(--stone-600);
+      line-height: 1.65;
+    }
+
+    /* Extra wide card for 6th item when grid is 3 cols */
+    .mountain-card.wide {
+      grid-column: span 1;
+    }
+
+    /* ===== Poetry Section ===== */
+    #poetry {
+      background: linear-gradient(180deg, var(--green-50) 0%, var(--white) 100%);
+    }
+
+    .poetry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .poem-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      transition: transform 0.25s, box-shadow 0.25s;
+      border-left: 4px solid var(--green-400);
+    }
+
+    .poem-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .poem-card .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--green-200);
+    }
+
+    .poem-card .poem-body { flex: 1; min-width: 0; }
+
+    .poem-card .poem-body .author {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--green-600);
+      margin-bottom: 2px;
+    }
+
+    .poem-card .poem-body .title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--stone-800);
+      margin-bottom: 6px;
+    }
+
+    .poem-card .poem-body .lines {
+      font-size: 0.9rem;
+      color: var(--stone-600);
+      line-height: 1.7;
+      font-style: italic;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      text-align: center;
+      padding: 36px 24px;
+      color: var(--stone-400);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--stone-200);
+    }
+
+    footer strong { color: var(--green-600); }
+
+    /* ============================================ */
+    /*  Responsive: < 1024px (tablet)              */
+    /* ============================================ */
+    @media (max-width: 1023px) {
+      .mountain-grid { grid-template-columns: repeat(2, 1fr); }
+      .poetry-grid   { grid-template-columns: 1fr; }
+    }
+
+    /* ============================================ */
+    /*  Responsive: < 768px  (mobile)              */
+    /* ============================================ */
+    @media (max-width: 767px) {
+      /* ---- Navigation ---- */
+      .hamburger { display: flex; }
+
+      .nav-links {
+        position: fixed;
+        top: 64px; left: 0; right: 0;
+        flex-direction: column;
+        background: rgba(26,46,31,0.97);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        padding: 12px 20px 20px;
+        gap: 4px;
+        transform: translateY(-110%);
+        opacity: 0;
+        transition: all 0.35s ease;
+        pointer-events: none;
+      }
+
+      .nav-links.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 14px 16px;
+        font-size: 1rem;
+        border-radius: var(--radius-sm);
+      }
+
+      /* Hamburger animation for open state */
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+      }
+
+      /* ---- Sections ---- */
+      section { padding: 56px 18px; }
+
+      .section-subtitle { margin-bottom: 32px; }
+
+      /* ---- Grids become single column ---- */
+      .mountain-grid { grid-template-columns: 1fr; gap: 20px; }
+
+      .mountain-card .card-img { height: 180px; }
+
+      /* ---- Poetry ---- */
+      .poetry-grid { gap: 16px; }
+
+      .poem-card {
+        padding: 18px 20px;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        border-left: none;
+        border-top: 4px solid var(--green-400);
+      }
+
+      .poem-card .avatar {
+        width: 48px;
+        height: 48px;
+      }
+
+      /* ---- Hero ---- */
+      .hero-content h1 { letter-spacing: 4px; }
+      .hero-content .sub { letter-spacing: 2px; }
+
+      .btn { padding: 12px 28px; font-size: 0.95rem; }
+    }
+
+    /* ============================================ */
+    /*  Responsive: >= 1024px  (desktop)           */
+    /* ============================================ */
+    @media (min-width: 1024px) {
+      /* 6th card spans into column to avoid odd dangling */
+      .mountain-grid .mountain-card:nth-child(5) {
+        grid-column: span 1;
+      }
+    }
+
+    /* ===== Smooth reveal animation (optional) ===== */
+    @media (prefers-reduced-motion: no-preference) {
+      .mountain-card, .poem-card {
+        opacity: 0;
+        animation: fadeUp 0.6s ease forwards;
+      }
+      .mountain-card:nth-child(1) { animation-delay: 0.05s; }
+      .mountain-card:nth-child(2) { animation-delay: 0.10s; }
+      .mountain-card:nth-child(3) { animation-delay: 0.15s; }
+      .mountain-card:nth-child(4) { animation-delay: 0.20s; }
+      .mountain-card:nth-child(5) { animation-delay: 0.25s; }
+      .mountain-card:nth-child(6) { animation-delay: 0.30s; }
+
+      .poem-card:nth-child(1) { animation-delay: 0.02s; }
+      .poem-card:nth-child(2) { animation-delay: 0.06s; }
+      .poem-card:nth-child(3) { animation-delay: 0.10s; }
+      .poem-card:nth-child(4) { animation-delay: 0.14s; }
+      .poem-card:nth-child(5) { animation-delay: 0.18s; }
+      .poem-card:nth-child(6) { animation-delay: 0.22s; }
+      .poem-card:nth-child(7) { animation-delay: 0.26s; }
+      .poem-card:nth-child(8) { animation-delay: 0.30s; }
+      .poem-card:nth-child(9) { animation-delay: 0.34s; }
+      .poem-card:nth-child(10) { animation-delay: 0.38s; }
+
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(24px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== Navigation ==================== -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">⛰️ <span>说服李书记</span></a>
+
+      <button class="hamburger" id="hamburger" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero" data-close>首页</a></li>
+        <li><a href="#mountains" data-close>成都山峰图鉴</a></li>
+        <li><a href="#poetry" data-close>爬山名言</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ==================== Hero ==================== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <h1>会当凌绝顶<br>一览众山小</h1>
+      <p class="sub">—— 李书记，成都周边的山在等你 ——</p>
+      <div class="btn-group">
+        <a href="#mountains" class="btn btn-primary">看看有哪些山 ⛰️</a>
+        <a href="#poetry" class="btn btn-outline">古人怎么说 📖</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>向下滚动</span>
+      <span class="arrow">⌄</span>
+    </div>
+  </section>
+
+  <!-- ==================== Mountains ==================== -->
+  <section id="mountains">
+    <div class="container">
+      <h2 class="section-title">🏔️ 成都山峰图鉴</h2>
+      <p class="section-subtitle">
+        成都周边群山环绕，从道教仙山到雪山之巅，总有一座适合李书记的第一步。
+      </p>
+
+      <div class="mountain-grid">
+
+        <!-- 1. 青城山 -->
+        <div class="mountain-card">
+          <img class="card-img"
+               src="https://picsum.photos/seed/qingcheng/400/260"
+               alt="青城山"
+               loading="lazy">
+          <div class="card-body">
+            <h3>🌿 青城山</h3>
+            <p class="meta">📍 都江堰 · 海拔 1260m · 难度 ★☆☆☆</p>
+            <p>
+              "青城天下幽"，道教发源地之一。前山道观林立，后山林木葱茏，
+              拾级而上，满目苍翠。最适合李书记初次体验爬山之乐。
+            </p>
+          </div>
+        </div>
+
+        <!-- 2. 赵公山 -->
+        <div class="mountain-card">
+          <img class="card-img"
+               src="https://picsum.photos/seed/zhaogong/400/260"
+               alt="赵公山"
+               loading="lazy">
+          <div class="card-body">
+            <h3>🧘 赵公山</h3>
+            <p class="meta">📍 都江堰 · 海拔 2434m · 难度 ★★★☆</p>
+            <p>
+              青城诸峰之首，徒步登山爱好者的试金石。山路蜿蜒，云海翻涌，
+              登顶可见青城全景。李书记若挑战成功，成就感拉满。
+            </p>
+          </div>
+        </div>
+
+        <!-- 3. 龙泉山 -->
+        <div class="mountain-card">
+          <img class="card-img"
+               src="https://picsum.photos/seed/longquan/400/260"
+               alt="龙泉山"
+               loading="lazy">
+          <div class="card-body">
+            <h3>🌸 龙泉山</h3>
+            <p class="meta">📍 成都东郊 · 海拔 1051m · 难度 ★☆☆☆</p>
+            <p>
+              成都的城市绿肺，春天桃花漫山，秋日果香四溢。
+              开车半小时就到，爬个山再回来开会都不耽误事。
+              李书记，真·说走就走。
+            </p>
+          </div>
+        </div>
+
+        <!-- 4. 西岭雪山 -->
+        <div class="mountain-card">
+          <img class="card-img"
+               src="https://picsum.photos/seed/xiling/400/260"
+               alt="西岭雪山"
+               loading="lazy">
+          <div class="card-body">
+            <h3>❄️ 西岭雪山</h3>
+            <p class="meta">📍 大邑 · 海拔 5353m · 难度 ★★★★</p>
+            <p>
+              "窗含西岭千秋雪"——杜甫诚不欺我。冬季滑雪，夏季避暑，
+              乘索道上日月坪，云海雪山尽收眼底。李书记，来感受一下
+              什么叫"蜀山之后"。
+            </p>
+          </div>
+        </div>
+
+        <!-- 5. 九峰山 -->
+        <div class="mountain-card">
+          <img class="card-img"
+               src="https://picsum.photos/seed/jiufeng/400/260"
+               alt="九峰山"
+               loading="lazy">
+          <div class="card-body">
+            <h3>🏞️ 九峰山</h3>
+            <p class="meta">📍 彭州 · 海拔 3315m · 难度 ★★★★</p>
+            <p>
+              九峰矗立，云雾缭绕，是成都周边最具挑战性的徒步路线之一。
+              高山草甸、杜鹃花海、星空云海——美景只给愿意攀登的人。
+              李书记，要不要挑战一下自己？
+            </p>
+          </div>
+        </div>
+
+        <!-- 6. 天台山 -->
+        <div class="mountain-card">
+          <img class="card-img"
+               src="https://picsum.photos/seed/tiantai/400/260"
+               alt="天台山"
+               loading="lazy">
+          <div class="card-body">
+            <h3>🌌 天台山</h3>
+            <p class="meta">📍 邛崃 · 海拔 1812m · 难度 ★★☆☆</p>
+            <p>
+              高山流水、瀑布成群。夏夜里漫山遍野的萤火虫，
+              如星河落地。李书记若带家人同去，白天爬山涉水，
+              夜晚看萤火虫——这说服力够不够？
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== Poetry ==================== -->
+  <section id="poetry">
+    <div class="container">
+      <h2 class="section-title">📜 爬山名言</h2>
+      <p class="section-subtitle">
+        古往今来，文人墨客无不爱登山。李书记，你看——
+        连千年以前的诗人们都在劝你爬山了。
+      </p>
+
+      <div class="poetry-grid">
+
+        <!-- 1 -->
+        <div class="poem-card">
+          <img class="avatar"
+               src="https://i.pravatar.cc/100?u=dufu"
+               alt="杜甫" loading="lazy">
+          <div class="poem-body">
+            <p class="author">唐 · 杜甫</p>
+            <p class="title">《望岳》</p>
+            <p class="lines">
+              "会当凌绝顶，一览众山小。"
+            </p>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="poem-card">
+          <img class="avatar"
+               src="https://i.pravatar.cc/100?u=wanganshi"
+               alt="王安石" loading="lazy">
+          <div class="poem-body">
+            <p class="author">宋 · 王安石</p>
+            <p class="title">《登飞来峰》</p>
+            <p class="lines">
+              "不畏浮云遮望眼，自缘身在最高层。"
+            </p>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="poem-card">
+          <img class="avatar"
+               src="https://i.pravatar.cc/100?u=wangzhihuan"
+               alt="王之涣" loading="lazy">
+          <div class="poem-body">
+            <p class="author">唐 · 王之涣</p>
+            <p class="title">《登鹳雀楼》</p>
+            <p class="lines">
+              "欲穷千里目，更上一层楼。"
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="poem-card">
+          <img class="avatar"
+               src="https://i.pravatar.cc/100?u=libai2"
+               alt="李白" loading="lazy">
+          <div class="poem-body">
+            <p class="author">唐 · 李白</p>
+            <p class="title">《登太白峰》</p>
+            <p class="lines">
+              "举手可近月，前行若无山。"
+            </p>
+          </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="poem-card">
+          <img class="avatar"
+               src="https://i.pravatar.cc/100?u=dufu2"
+               alt="杜甫" loading="lazy">
+          <div class="poem-body">
+            <p class="author">唐 · 杜甫</p>
+            <p class="title">《登高》</p>
+            <p class="lines">
+              "无边落木萧萧下，不尽长江滚滚来。"
+            </p>
+          </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="poem-card">
+          <img class="avatar"
+               src="https://i.pravatar.cc/100?u=sushi"
+               alt="苏轼" loading="lazy">
+          <div class="poem-body">
+            <p class="author">宋 · 苏轼</p>
+            <p class="title">《题西林壁》</p>
+            <p class="lines">
+              "横看成岭侧成峰，远近高低各不同。不识庐山真面目，只缘身在此山中。"
+            </p>
+          </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="poem-card">
+          <img class="avatar"
+               src="https://i.pravatar.cc/100?u=kouchun"
+               alt="寇准" loading="lazy">
+          <div class="poem-body">
+            <p class="author">宋 · 寇准</p>
+            <p class="title">《华山》</p>
+            <p class="lines">
+              "只有天在上，更无山与齐。举头红日近，回首白云低。"
+            </p>
+          </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="poem-card">
+          <img class="avatar"
+               src="https://i.pravatar.cc/100?u=wangwei"
+               alt="王维" loading="lazy">
+          <div class="poem-body">
+            <p class="author">唐 · 王维</p>
+            <p class="title">《终南山》</p>
+            <p class="lines">
+              "太乙近天都，连山接海隅。白云回望合，青霭入看无。"
+            </p>
+          </div>
+        </div>
+
+        <!-- 9 -->
+        <div class="poem-card">
+          <img class="avatar"
+               src="https://i.pravatar.cc/100?u=libai3"
+               alt="李白" loading="lazy">
+          <div class="poem-body">
+            <p class="author">唐 · 李白</p>
+            <p class="title">《梦游天姥吟留别》</p>
+            <p class="lines">
+              "脚著谢公屐，身登青云梯。半壁见海日，空中闻天鸡。"
+            </p>
+          </div>
+        </div>
+
+        <!-- 10 -->
+        <div class="poem-card">
+          <img class="avatar"
+               src="https://i.pravatar.cc/100?u=dufu3"
+               alt="杜甫" loading="lazy">
+          <div class="poem-body">
+            <p class="author">唐 · 杜甫</p>
+            <p class="title">《绝句》</p>
+            <p class="lines">
+              "两个黄鹂鸣翠柳，一行白鹭上青天。窗含西岭千秋雪，门泊东吴万里船。"
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== Footer ==================== -->
+  <footer>
+    <div class="container">
+      <p>
+        全力说服李书记爬山 · 成都登山攻略
+        <strong>🐗</strong>
+      </p>
+      <p style="margin-top:6px; font-size:0.8rem;">
+        李书记，山在那里，我们在等你。
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== JavaScript ==================== -->
+  <script>
+    (function () {
+      const hamburger = document.getElementById('hamburger');
+      const navLinks  = document.getElementById('navLinks');
+
+      // ---- Toggle mobile menu ----
+      if (hamburger) {
+        hamburger.addEventListener('click', function () {
+          this.classList.toggle('active');
+          navLinks.classList.toggle('open');
+        });
+      }
+
+      // ---- Close menu on link click (mobile) ----
+      document.querySelectorAll('[data-close]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          hamburger.classList.remove('active');
+          navLinks.classList.remove('open');
+        });
+      });
+
+      // ---- Close menu on scroll (mobile) ----
+      let scrollTimer;
+      window.addEventListener('scroll', function () {
+        if (navLinks.classList.contains('open')) {
+          clearTimeout(scrollTimer);
+          scrollTimer = setTimeout(function () {
+            hamburger.classList.remove('active');
+            navLinks.classList.remove('open');
+          }, 400);
+        }
+      });
+
+      // ---- Navbar opacity on scroll ----
+      const navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 80) {
+          navbar.style.background = 'rgba(26,46,31,0.97)';
+        } else {
+          navbar.style.background = 'rgba(26,46,31,0.92)';
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
